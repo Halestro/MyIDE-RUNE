@@ -1,0 +1,18 @@
+[package]
+name = "rune-iced-ide"
+version = "0.1.0"
+edition = "2024"
+description = "A VS Code / JetBrains-inspired IDE built with iced and the Rune scripting VM"
+
+[dependencies]
+iced = { version = "0.14.0", features = ["tokio", "highlighter", "svg", "canvas", "image", "advanced"] }
+rune = { version = "0.14.2", features = ["std", "emit", "capture-io"] }
+portable-pty = "0.9.0"
+vte = "0.15.0"
+rfd = "0.18.0"
+walkdir = "2.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "2.0"
+image = { version = "0.25", default-features = false, features = ["png"] }

@@ -1,0 +1,32 @@
+// Debugger Demo — click the gutter next to lines 8, 15, or 24 to set breakpoints,
+// then click 🐞 Debug and use Step Over (F10), Step Into (F11), Step Out (Shift+F11).
+
+fn compute_tax(subtotal, rate) {
+    let tax = subtotal * rate;
+    tax
+}
+
+fn format_total(label, amount) {
+    `${label}: $${amount}`
+}
+
+fn process_order(items, tax_rate) {
+    let subtotal = 0;
+    for price in items {
+        subtotal += price;
+    }
+    let tax = compute_tax(subtotal, tax_rate);
+    let total = subtotal + tax;
+    println(format_total("Subtotal", subtotal));
+    println(format_total("Tax", tax));
+    println(format_total("Total", total));
+    total
+}
+
+pub fn main() {
+    let cart = [19, 42, 15, 24];
+    println("Starting order debugger demo...");
+    let final_total = process_order(cart, 0.1);
+    println(`Order complete: ${final_total}`);
+    final_total
+}

@@ -1,0 +1,54 @@
+// Welcome to Rune Studio!
+// Press ▶ Run (F5) to execute, or click the gutter to set breakpoints and 🐞 Debug.
+
+struct Point {
+    x,
+    y,
+}
+
+impl Point {
+    fn new(x, y) {
+        Point { x, y }
+    }
+
+    fn magnitude_sq(self) {
+        self.x * self.x + self.y * self.y
+    }
+}
+
+fn greet(name) {
+    `Hello from Rune Studio, ${name}!`
+}
+
+fn fibonacci(n) {
+    if n <= 1 {
+        return n;
+    }
+    let a = 0;
+    let b = 1;
+    for _ in 2..=n {
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+    b
+}
+
+pub fn main() {
+    println(greet("Developer"));
+
+    let p = Point::new(3, 4);
+    println(`Point (${p.x}, ${p.y}) -> |p|^2 = ${p.magnitude_sq()}`);
+
+    let fib10 = fibonacci(10);
+    println(`fibonacci(10) = ${fib10}`);
+
+    let items = [1, 2, 3, 4, 5];
+    let sum = 0;
+    for x in items {
+        sum += x * x;
+    }
+    println(`Sum of squares = ${sum}`);
+
+    sum
+}
